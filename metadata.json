@@ -1,0 +1,8 @@
+{
+  "name": "ReelSnap – Free Instagram Video & Photo Downloader",
+  "description": "Free multilingual Instagram video, Reel, photo, and carousel downloader in HD MP4 and JPG quality with built-in global SEO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

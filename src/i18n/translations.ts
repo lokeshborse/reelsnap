@@ -1,0 +1,1872 @@
+export type LanguageCode =
+  | 'en'
+  | 'mr'
+  | 'hi'
+  | 'es'
+  | 'pt'
+  | 'fr'
+  | 'de'
+  | 'ar'
+  | 'ja'
+  | 'ko'
+  | 'id'
+  | 'tr'
+  | 'it'
+  | 'ru'
+  | 'bho'
+  | 'cs'
+  | 'fa'
+  | 'nl'
+  | 'pl'
+  | 'ro'
+  | 'sk'
+  | 'sv'
+  | 'vi'
+  | 'zh'
+  | 'ms'
+  | 'th';
+
+export type LocaleMeta = {
+  code: LanguageCode;
+  countryCode: string;
+  countryName: string;
+  nativeName: string;
+  dir: 'ltr' | 'rtl';
+};
+
+export type TranslationPack = {
+  seo: {
+    title: string;
+    description: string;
+  };
+  nav: {
+    downloader: string;
+    howToUse: string;
+    formats: string;
+    faq: string;
+    selectLanguage: string;
+    searchCountry: string;
+  };
+  hero: {
+    headline: string;
+    subheadline: string;
+    modeAll: string;
+    modeVideo: string;
+    modePhoto: string;
+    modeCarousel: string;
+    inputPlaceholder: string;
+    pasteButton: string;
+    clearButton: string;
+    downloadButton: string;
+    fetchingButton: string;
+    supportedNote: string;
+    clipboardError: string;
+  };
+  result: {
+    readyTitle: string;
+    videoLabel: string;
+    photoLabel: string;
+    downloadVideo: string;
+    downloadPhoto: string;
+    downloadAll: string;
+    downloading: string;
+    openOriginal: string;
+    itemsFound: string;
+    newSearch: string;
+    previewUnavailable: string;
+  };
+  errors: {
+    INVALID_URL: string;
+    UNSUPPORTED_URL: string;
+    PRIVATE_OR_LOGIN_REQUIRED: string;
+    NOT_FOUND: string;
+    RATE_LIMITED: string;
+    EXTRACTION_FAILED: string;
+    NETWORK_ERROR: string;
+    tryChecklistTitle: string;
+    tryChecklistItems: [string, string, string];
+  };
+  guide: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    steps: [
+      { number: string; title: string; description: string },
+      { number: string; title: string; description: string },
+      { number: string; title: string; description: string },
+    ];
+  };
+  formats: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    cards: [
+      { title: string; meta: string; description: string },
+      { title: string; meta: string; description: string },
+      { title: string; meta: string; description: string },
+      { title: string; meta: string; description: string },
+    ];
+  };
+  faq: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    items: Array<{ question: string; answer: string }>;
+  };
+  footer: {
+    disclaimer: string;
+    globalLanguages: string;
+    copyright: string;
+  };
+};
+
+export const LOCALES: LocaleMeta[] = [
+  { code: 'en', countryCode: 'US', countryName: 'United States / Global', nativeName: 'English', dir: 'ltr' },
+  { code: 'mr', countryCode: 'IN', countryName: 'India (Maharashtra)', nativeName: 'मराठी', dir: 'ltr' },
+  { code: 'hi', countryCode: 'IN', countryName: 'India', nativeName: 'हिन्दी', dir: 'ltr' },
+  { code: 'es', countryCode: 'ES', countryName: 'Spain & LATAM', nativeName: 'Español', dir: 'ltr' },
+  { code: 'pt', countryCode: 'BR', countryName: 'Brazil & Portugal', nativeName: 'Português', dir: 'ltr' },
+  { code: 'fr', countryCode: 'FR', countryName: 'France', nativeName: 'Français', dir: 'ltr' },
+  { code: 'de', countryCode: 'DE', countryName: 'Germany', nativeName: 'Deutsch', dir: 'ltr' },
+  { code: 'ar', countryCode: 'AE', countryName: 'UAE & Middle East', nativeName: 'العربية', dir: 'rtl' },
+  { code: 'ja', countryCode: 'JP', countryName: 'Japan', nativeName: '日本語', dir: 'ltr' },
+  { code: 'ko', countryCode: 'KR', countryName: 'South Korea', nativeName: '한국어', dir: 'ltr' },
+  { code: 'id', countryCode: 'ID', countryName: 'Indonesia', nativeName: 'Bahasa Indonesia', dir: 'ltr' },
+  { code: 'tr', countryCode: 'TR', countryName: 'Turkey', nativeName: 'Türkçe', dir: 'ltr' },
+  { code: 'it', countryCode: 'IT', countryName: 'Italy', nativeName: 'Italiano', dir: 'ltr' },
+  { code: 'ru', countryCode: 'RU', countryName: 'Russia', nativeName: 'Русский', dir: 'ltr' },
+  { code: 'bho', countryCode: 'IN', countryName: 'India (Bihar & UP)', nativeName: 'भोजपुरी', dir: 'ltr' },
+  { code: 'cs', countryCode: 'CZ', countryName: 'Czechia', nativeName: 'Čeština', dir: 'ltr' },
+  { code: 'fa', countryCode: 'IR', countryName: 'Iran', nativeName: 'فارسی', dir: 'rtl' },
+  { code: 'nl', countryCode: 'NL', countryName: 'Netherlands', nativeName: 'Nederlands', dir: 'ltr' },
+  { code: 'pl', countryCode: 'PL', countryName: 'Poland', nativeName: 'Polski', dir: 'ltr' },
+  { code: 'ro', countryCode: 'RO', countryName: 'Romania', nativeName: 'Română', dir: 'ltr' },
+  { code: 'sk', countryCode: 'SK', countryName: 'Slovakia', nativeName: 'Slovenčina', dir: 'ltr' },
+  { code: 'sv', countryCode: 'SE', countryName: 'Sweden', nativeName: 'Svenska', dir: 'ltr' },
+  { code: 'vi', countryCode: 'VN', countryName: 'Vietnam', nativeName: 'Tiếng Việt', dir: 'ltr' },
+  { code: 'zh', countryCode: 'CN', countryName: 'China', nativeName: '中文', dir: 'ltr' },
+  { code: 'ms', countryCode: 'MY', countryName: 'Malaysia', nativeName: 'Bahasa Melayu', dir: 'ltr' },
+  { code: 'th', countryCode: 'TH', countryName: 'Thailand', nativeName: 'ไทย / Phasa Thai', dir: 'ltr' },
+];
+
+const EN: TranslationPack = {
+  seo: {
+    title: 'ReelSnap – Free Instagram Video, Reel & Photo Downloader',
+    description:
+      'Download Instagram videos, Reels, photos, and carousels in HD MP4 and JPG for free. Paste any public Instagram link—no login, no watermark, 26+ languages.',
+  },
+  nav: {
+    downloader: 'Downloader',
+    howToUse: 'How to Use',
+    formats: 'Formats',
+    faq: 'FAQ',
+    selectLanguage: 'Country & Language',
+    searchCountry: 'Search country or language...',
+  },
+  hero: {
+    headline: 'Download Instagram videos and photos in original HD',
+    subheadline:
+      'Paste any public Instagram Reel, video, photo, or carousel link below to save clean MP4 and JPG files—completely free, with no login or watermark.',
+    modeAll: 'All Media',
+    modeVideo: 'Videos & Reels',
+    modePhoto: 'Photos',
+    modeCarousel: 'Carousels',
+    inputPlaceholder: 'Paste Instagram post, Reel, or photo link here...',
+    pasteButton: 'Paste',
+    clearButton: 'Clear',
+    downloadButton: 'Download',
+    fetchingButton: 'Fetching...',
+    supportedNote: 'Supports public Posts, Reels, IGTV, Photos, and multi-slide Carousels · Free forever',
+    clipboardError: 'Clipboard access blocked. Press Ctrl+V or long-press to paste your link.',
+  },
+  result: {
+    readyTitle: 'Ready to download',
+    videoLabel: 'HD Video · MP4',
+    photoLabel: 'Original Photo · JPG',
+    downloadVideo: 'Download Video',
+    downloadPhoto: 'Download Photo',
+    downloadAll: 'Download All',
+    downloading: 'Saving...',
+    openOriginal: 'Open on Instagram',
+    itemsFound: 'files ready',
+    newSearch: 'Download another link',
+    previewUnavailable: 'Preview blocked by CDN — click Download to save file',
+  },
+  errors: {
+    INVALID_URL: 'Please paste a valid Instagram link (e.g., https://www.instagram.com/reel/...).',
+    UNSUPPORTED_URL: 'Only public Posts, Reels, Videos, Photos, and Carousels are supported.',
+    PRIVATE_OR_LOGIN_REQUIRED:
+      'Unable to fetch this media. Make sure the Instagram account is set to Public and the link opens without logging in.',
+    NOT_FOUND: 'This Instagram post was not found or may have been deleted.',
+    RATE_LIMITED: 'Instagram temporarily rate-limited public requests. Please wait a few seconds and try again.',
+    EXTRACTION_FAILED: 'We could not extract media from that link right now. Please try again shortly.',
+    NETWORK_ERROR: 'Network error while contacting the server. Check your connection and retry.',
+    tryChecklistTitle: 'Quick checklist',
+    tryChecklistItems: [
+      'Confirm the Instagram profile is Public (private accounts cannot be accessed without login).',
+      'Copy the link using Instagram Share → Copy Link directly from the post or Reel.',
+      'Paste a Post (/p/...), Reel (/reel/...), or Video (/tv/...) URL rather than a profile page.',
+    ],
+  },
+  guide: {
+    sectionTitle: 'How to download Instagram videos and photos',
+    sectionSubtitle: 'Works directly in Chrome, Safari, and Edge on Android, iPhone, Windows, and macOS without installing apps.',
+    steps: [
+      {
+        number: '01',
+        title: 'Copy the Instagram link',
+        description:
+          'Open Instagram on your phone or browser, tap the Share icon or three-dot menu on any public Reel, video, or photo post, and choose Copy Link.',
+      },
+      {
+        number: '02',
+        title: 'Paste the URL into ReelSnap',
+        description:
+          'Return here, tap Paste (or press Ctrl+V) inside the link box above, and click Download. ReelSnap extracts every photo and video automatically.',
+      },
+      {
+        number: '03',
+        title: 'Save in original HD quality',
+        description:
+          'Click Download Video or Download Photo beneath each preview to save the full-resolution MP4 or JPG directly to your device gallery or Downloads folder.',
+      },
+    ],
+  },
+  formats: {
+    sectionTitle: 'Built for every public Instagram format',
+    sectionSubtitle: 'No paid API keys, no watermarks, and no quality downgrade.',
+    cards: [
+      {
+        title: 'Reels & Videos in HD MP4',
+        meta: 'MP4 · Original audio included',
+        description:
+          'Save vertical Reels and feed videos in their original resolution and bitrate with synchronized audio—ready for offline viewing or editing.',
+      },
+      {
+        title: 'Full-Resolution Post Photos',
+        meta: 'JPG · Uncompressed source',
+        description:
+          'Extract crisp portrait, square, and landscape Instagram photos directly from the CDN without screenshot blur or cropping.',
+      },
+      {
+        title: 'Multi-Slide Carousels',
+        meta: 'Photos & Videos · Batch save',
+        description:
+          'Paste a single carousel URL to list every slide in one place, letting you download individual items or save the full set.',
+      },
+      {
+        title: 'Private, Free & Global',
+        meta: 'No login · 26 languages',
+        description:
+          'ReelSnap never asks for your Instagram password, stores zero downloaded files on servers, and adapts to your country and language.',
+      },
+    ],
+  },
+  faq: {
+    sectionTitle: 'Frequently asked questions',
+    sectionSubtitle: 'Everything you need to know about downloading Instagram videos and photos safely.',
+    items: [
+      {
+        question: 'Is ReelSnap completely free with no paid API or subscription?',
+        answer:
+          'Yes. ReelSnap uses free public web extraction on our server with no subscription fees, no paid third-party API required, and no download caps.',
+      },
+      {
+        question: 'Can I download both Instagram videos and post images?',
+        answer:
+          'Yes. Paste any public Reel, feed video, single photo, or mixed carousel link and ReelSnap automatically detects whether each slide is an MP4 video or JPG photo.',
+      },
+      {
+        question: 'Where are downloaded videos and images saved on my device?',
+        answer:
+          'On Android and desktop browsers, files save directly to your Downloads folder and appear in your Gallery. On iPhone Safari, tap Download and check the Files app under Downloads to save to Photos.',
+      },
+      {
+        question: 'Why does a private Instagram link not download?',
+        answer:
+          'ReelSnap respects user privacy and does not bypass login screens. Only posts shared by Public Instagram accounts can be retrieved.',
+      },
+      {
+        question: 'Do downloaded Reels or photos contain any watermark?',
+        answer:
+          'No. Every file is streamed directly from Instagram’s original media file without added logos, watermarks, or compression.',
+      },
+      {
+        question: 'Can I switch the interface to my local country language?',
+        answer:
+          'Yes. Click the country and language switcher in the top right corner to switch between English, Marathi, Hindi, Spanish, Portuguese, French, German, Arabic, Japanese, Korean, Indonesian, Turkish, Italian, Russian, Bhojpuri, Czech, Persian, Dutch, Polish, Romanian, Slovak, Swedish, Vietnamese, Chinese, Malay, and Thai.',
+      },
+    ],
+  },
+  footer: {
+    disclaimer:
+      'ReelSnap is an independent web utility and is not affiliated with Instagram or Meta. Please respect copyright and only download public content you have permission to save.',
+    globalLanguages: 'Available worldwide in',
+    copyright: 'ReelSnap. Free Instagram Media Downloader.',
+  },
+};
+
+const MR: TranslationPack = {
+  seo: {
+    title: 'ReelSnap – मोफत Instagram व्हिडिओ, रील आणि फोटो डाउनलोडर',
+    description:
+      'Instagram व्हिडिओ, Reels, फोटो आणि कॅरोसेल HD MP4 आणि JPG मध्ये मोफत डाउनलोड करा. फक्त पब्लिक लिंक पेस्ट करा—लॉगिन नाही, वॉटरमार्क नाही.',
+  },
+  nav: {
+    downloader: 'डाउनलोडर',
+    howToUse: 'वापरण्याची पद्धत',
+    formats: 'फॉरमॅट्स',
+    faq: 'प्रश्नोत्तरे',
+    selectLanguage: 'देश आणि भाषा',
+    searchCountry: 'देश किंवा भाषा शोधा...',
+  },
+  hero: {
+    headline: 'Instagram व्हिडिओ आणि फोटो ओरिजिनल HD मध्ये डाउनलोड करा',
+    subheadline:
+      'कोणत्याही पब्लिक Instagram Reel, व्हिडिओ, पोस्ट फोटो किंवा कॅरोसेलची लिंक खाली पेस्ट करा आणि थेट MP4 किंवा JPG मोफत सेव्ह करा—लॉगिन किंवा वॉटरमार्कशिवाय.',
+    modeAll: 'सर्व मीडिया',
+    modeVideo: 'व्हिडिओ व Reels',
+    modePhoto: 'फोटो',
+    modeCarousel: 'कॅरोसेल',
+    inputPlaceholder: 'Instagram पोस्ट, रील किंवा फोटोची लिंक येथे पेस्ट करा...',
+    pasteButton: 'पेस्ट करा',
+    clearButton: 'साफ करा',
+    downloadButton: 'डाउनलोड करा',
+    fetchingButton: 'शोधत आहे...',
+    supportedNote: 'पब्लिक पोस्ट, Reels, IGTV, फोटो आणि कॅरोसेलसाठी पूर्ण सपोर्ट · कायम मोफत',
+    clipboardError: 'क्लिपबोर्ड परवानगी नाही. लिंक पेस्ट करण्यासाठी Ctrl+V किंवा लाँग-प्रेस करा.',
+  },
+  result: {
+    readyTitle: 'डाउनलोडसाठी तयार',
+    videoLabel: 'HD व्हिडिओ · MP4',
+    photoLabel: 'ओरिजिनल फोटो · JPG',
+    downloadVideo: 'व्हिडिओ डाउनलोड करा',
+    downloadPhoto: 'फोटो डाउनलोड करा',
+    downloadAll: 'सर्व डाउनलोड करा',
+    downloading: 'सेव्ह होत आहे...',
+    openOriginal: 'Instagram वर पहा',
+    itemsFound: 'फाईल्स तयार',
+    newSearch: 'नवीन लिंक डाउनलोड करा',
+    previewUnavailable: 'प्रिव्ह्यू उपलब्ध नाही — फाईल सेव्ह करण्यासाठी डाउनलोडवर क्लिक करा',
+  },
+  errors: {
+    INVALID_URL: 'कृपया योग्य Instagram लिंक पेस्ट करा (उदा. https://www.instagram.com/reel/...).',
+    UNSUPPORTED_URL: 'फक्त पब्लिक पोस्ट, Reels, व्हिडिओ, फोटो आणि कॅरोसेल समर्थित आहेत.',
+    PRIVATE_OR_LOGIN_REQUIRED:
+      'ही मीडिया फाईल मिळवता आली नाही. कृपया Instagram अकाउंट पब्लिक असल्याची खात्री करा.',
+    NOT_FOUND: 'ही Instagram पोस्ट सापडली नाही किंवा डिलीट केली गेली असावी.',
+    RATE_LIMITED: 'Instagram कडून तात्पुरती मर्यादा आली आहे. काही सेकंदांनी पुन्हा प्रयत्न करा.',
+    EXTRACTION_FAILED: 'या लिंकवरून सध्या मीडिया मिळवता आला नाही. कृपया पुन्हा प्रयत्न करा.',
+    NETWORK_ERROR: 'सर्व्हरशी संपर्क करताना नेटवर्क त्रुटी आली. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.',
+    tryChecklistTitle: 'ही माहिती तपासा',
+    tryChecklistItems: [
+      'Instagram प्रोफाईल Public असल्याची खात्री करा (Private अकाउंटचे व्हिडिओ/फोटो डाउनलोड होत नाहीत).',
+      'Instagram अॅपमध्ये Share → Copy Link वापरून थेट पोस्ट किंवा रीलची लिंक कॉपी करा.',
+      'प्रोफाईल लिंकऐवजी Post (/p/...), Reel (/reel/...) किंवा Video (/tv/...) ची लिंक पेस्ट करा.',
+    ],
+  },
+  guide: {
+    sectionTitle: 'Instagram व्हिडिओ आणि फोटो कसे डाउनलोड करायचे?',
+    sectionSubtitle: 'अँड्रॉइड, आयफोन, लॅपटॉप किंवा पीसीवर कोणतेही अॅप न घेता थेट ब्राउझरमध्ये वापरा.',
+    steps: [
+      {
+        number: '01',
+        title: 'Instagram लिंक कॉपी करा',
+        description:
+          'Instagram उघडा, तुम्हाला हवा असलेला पब्लिक रील, व्हिडिओ किंवा फोटो निवडा आणि Share किंवा तीन डॉट्सवर क्लिक करून Copy Link निवडा.',
+      },
+      {
+        number: '02',
+        title: 'ReelSnap मध्ये लिंक पेस्ट करा',
+        description:
+          'वर दिलेल्या बॉक्समध्ये पेस्ट बटनावर क्लिक करून लिंक टाका आणि डाउनलोड करा बटण दाबा. टूल आपोआप सर्व फोटो व व्हिडिओ शोधून काढेल.',
+      },
+      {
+        number: '03',
+        title: 'ओरिजिनल HD क्वालिटीमध्ये सेव्ह करा',
+        description:
+          'प्रत्येक प्रिव्ह्यूखालील डाउनलोड बटणावर क्लिक करा आणि MP4 व्हिडिओ किंवा JPG फोटो थेट तुमच्या गॅलरीत सेव्ह करा.',
+      },
+    ],
+  },
+  formats: {
+    sectionTitle: 'प्रत्येक पब्लिक Instagram फॉरमॅटसाठी तयार',
+    sectionSubtitle: 'कोणत्याही पेड API शिवाय, वॉटरमार्कशिवाय आणि ओरिजिनल क्वालिटीमध्ये.',
+    cards: [
+      {
+        title: 'HD MP4 मध्ये Reels आणि व्हिडिओ',
+        meta: 'MP4 · ओरिजिनल ऑडिओसह',
+        description:
+          'Instagram Reels आणि फीड व्हिडिओ त्यांच्या मूळ HD रिझोल्यूशन आणि स्पष्ट आवाजासह थेट सेव्ह करा.',
+      },
+      {
+        title: 'फुल-रिझोल्यूशन पोस्ट फोटो',
+        meta: 'JPG · क्रॉप किंवा ब्लरशिवाय',
+        description:
+          'स्क्रीनशॉट काढण्याऐवजी पोस्टमधील ओरिजिनल हाय-क्वालिटी JPG फोटो थेट डाउनलोड करा.',
+      },
+      {
+        title: 'मल्टी-स्लाईड कॅरोसेल पोस्ट',
+        meta: 'फोटो आणि व्हिडिओ · एकत्र सेव्ह',
+        description:
+          'एकाच कॅरोसेल पोस्टमधील सर्व फोटो व व्हिडिओ एकाच वेळी पहा आणि एकेक किंवा सर्व एकत्र डाउनलोड करा.',
+      },
+      {
+        title: 'सुरक्षित, मोफत आणि जागतिक भाषा',
+        meta: 'लॉगिन नाही · १४+ भाषा',
+        description:
+          'Instagram पासवर्डची गरज नाही, सर्व्हरवर तुमच्या फाईल्स साठवल्या जात नाहीत आणि देशानुसार वरून भाषा बदलता येते.',
+      },
+    ],
+  },
+  faq: {
+    sectionTitle: 'नेहमी विचारले जाणारे प्रश्न (FAQ)',
+    sectionSubtitle: 'Instagram व्हिडिओ व फोटो डाउनलोडर वापरण्याबद्दल संपूर्ण माहिती.',
+    items: [
+      {
+        question: 'हे Instagram डाउनलोडर टूल पूर्णपणे मोफत आहे का?',
+        answer:
+          'होय, ReelSnap १००% मोफत आहे. यात कोणताही पेड API किंवा सबस्क्रिप्शन नाही आणि तुम्ही अमर्याद पब्लिक व्हिडिओ व फोटो डाउनलोड करू शकता.',
+      },
+      {
+        question: 'यातून व्हिडिओ आणि फोटो दोन्ही डाउनलोड होतात का?',
+        answer:
+          'होय! कोणतीही पब्लिक रील, व्हिडिओ, सिंगल फोटो किंवा मल्टी-फोटो कॅरोसेल लिंक पेस्ट केल्यावर दोन्ही MP4 आणि JPG मध्ये डाउनलोड होतात.',
+      },
+      {
+        question: 'डाउनलोड केलेल्या फाईल्स मोबाईलमध्ये कुठे सेव्ह होतात?',
+        answer:
+          'अँड्रॉइड व कॉम्प्युटरवर फाईल्स थेट Downloads फोल्डर व गॅलरीत सेव्ह होतात. आयफोन Safari मध्ये Files अॅपच्या Downloads मध्ये सेव्ह होतात.',
+      },
+      {
+        question: 'Private अकाउंटचे फोटो किंवा व्हिडिओ डाउनलोड का होत नाहीत?',
+        answer:
+          'वापरकर्त्यांच्या गोपनीयतेचा आदर करण्यासाठी हे टूल फक्त Public Instagram पोस्ट्ससाठी काम करते.',
+      },
+      {
+        question: 'डाउनलोड केलेल्या व्हिडिओवर कोणताही वॉटरमार्क येतो का?',
+        answer:
+          'नाही, कोणताही वॉटरमार्क किंवा लोगो येत नाही. तुम्हाला थेट Instagram ची ओरिजिनल फाईल मिळते.',
+      },
+      {
+        question: 'वेगवेगळ्या देशांनुसार भाषा कशी बदलायची?',
+        answer:
+          'वरच्या उजव्या कोपऱ्यातील देश आणि भाषा मेनूवर क्लिक करून मराठी, हिंदी, इंग्रजी, स्पॅनिश, अरेबिक, जपानीसह २६+ भाषांमध्ये तात्काळ बदल करता येतो.',
+      },
+    ],
+  },
+  footer: {
+    disclaimer:
+      'ReelSnap हे स्वतंत्र वेब टूल आहे आणि Instagram किंवा Meta शी संलग्न नाही. कृपया कॉपीराइट नियमांचे पालन करा आणि फक्त परवानगी असलेला पब्लिक कंटेंट डाउनलोड करा.',
+    globalLanguages: 'जगभरातील उपलब्ध भाषा',
+    copyright: 'ReelSnap. मोफत Instagram मीडिया डाउनलोडर.',
+  },
+};
+
+const HI: TranslationPack = {
+  seo: {
+    title: 'ReelSnap – फ्री Instagram वीडियो, रील्स और फोटो डाउनलोडर',
+    description:
+      'Instagram वीडियो, Reels, फोटो और कैरोसेल HD MP4 और JPG में मुफ्त डाउनलोड करें। बस पब्लिक लिंक पेस्ट करें—बिना लॉगिन, बिना वॉटरमार्क।',
+  },
+  nav: {
+    downloader: 'डाउनलोडर',
+    howToUse: 'कैसे उपयोग करें',
+    formats: 'फॉर्मेट्स',
+    faq: 'सवाल-जवाब',
+    selectLanguage: 'देश और भाषा',
+    searchCountry: 'देश या भाषा खोजें...',
+  },
+  hero: {
+    headline: 'Instagram वीडियो और फोटो ओरिजिनल HD में डाउनलोड करें',
+    subheadline:
+      'किसी भी पब्लिक Instagram Reel, वीडियो, फोटो या कैरोसेल का लिंक नीचे पेस्ट करें और सीधे MP4 या JPG मुफ्त सेव करें—बिना लॉगिन और बिना वॉटरमार्क।',
+    modeAll: 'सभी मीडिया',
+    modeVideo: 'वीडियो व Reels',
+    modePhoto: 'फोटो',
+    modeCarousel: 'कैरोसेल',
+    inputPlaceholder: 'Instagram पोस्ट, रील या फोटो का लिंक यहाँ पेस्ट करें...',
+    pasteButton: 'पेस्ट करें',
+    clearButton: 'साफ़ करें',
+    downloadButton: 'डाउनलोड करें',
+    fetchingButton: 'खोजा जा रहा है...',
+    supportedNote: 'पब्लिक पोस्ट, Reels, IGTV, फोटो और कैरोसेल सपोर्ट · हमेशा के लिए मुफ्त',
+    clipboardError: 'क्लिपबोर्ड एक्सेस ब्लॉक है। लिंक पेस्ट करने के लिए Ctrl+V या लॉन्ग-प्रेस करें।',
+  },
+  result: {
+    readyTitle: 'डाउनलोड के लिए तैयार',
+    videoLabel: 'HD वीडियो · MP4',
+    photoLabel: 'ओरिजिनल फोटो · JPG',
+    downloadVideo: 'वीडियो डाउनलोड करें',
+    downloadPhoto: 'फोटो डाउनलोड करें',
+    downloadAll: 'सभी डाउनलोड करें',
+    downloading: 'सेव हो रहा है...',
+    openOriginal: 'Instagram पर खोलें',
+    itemsFound: 'फ़ाइलें तैयार',
+    newSearch: 'दूसरा लिंक डाउनलोड करें',
+    previewUnavailable: 'प्रीव्यू उपलब्ध नहीं है — फ़ाइल सेव करने के लिए डाउनलोड पर क्लिक करें',
+  },
+  errors: {
+    INVALID_URL: 'कृपया एक मान्य Instagram लिंक पेस्ट करें (जैसे https://www.instagram.com/reel/...).',
+    UNSUPPORTED_URL: 'केवल पब्लिक पोस्ट, Reels, वीडियो, फोटो और कैरोसेल समर्थित हैं।',
+    PRIVATE_OR_LOGIN_REQUIRED:
+      'यह मीडिया प्राप्त नहीं हो सका। सुनिश्चित करें कि Instagram अकाउंट पब्लिक है।',
+    NOT_FOUND: 'यह Instagram पोस्ट नहीं मिली या डिलीट कर दी गई है।',
+    RATE_LIMITED: 'Instagram ने अस्थायी रूप से अनुरोध सीमित किए हैं। कुछ सेकंड बाद पुनः प्रयास करें।',
+    EXTRACTION_FAILED: 'इस लिंक से अभी मीडिया डाउनलोड नहीं हो पाया। कृपया पुनः प्रयास करें।',
+    NETWORK_ERROR: 'सर्वर से कनेक्ट करते समय नेटवर्क त्रुटि हुई। कृपया दोबारा कोशिश करें।',
+    tryChecklistTitle: 'त्वरित जांच',
+    tryChecklistItems: [
+      'सुनिश्चित करें कि Instagram प्रोफ़ाइल पब्लिक है।',
+      'Instagram में Share → Copy Link से सीधा पोस्ट या रील का लिंक कॉपी करें।',
+      'प्रोफ़ाइल URL के बजाय Post (/p/...) या Reel (/reel/...) का लिंक पेस्ट करें।',
+    ],
+  },
+  guide: {
+    sectionTitle: 'Instagram वीडियो और फोटो कैसे डाउनलोड करें',
+    sectionSubtitle: 'Android, iPhone, Windows और Mac पर बिना किसी ऐप के सीधे ब्राउज़र में काम करता है।',
+    steps: [
+      {
+        number: '01',
+        title: 'Instagram लिंक कॉपी करें',
+        description:
+          'Instagram खोलें, किसी भी पब्लिक रील, वीडियो या फोटो पर Share या तीन-डॉट मेन्यू पर टैप करें और Copy Link चुनें।',
+      },
+      {
+        number: '02',
+        title: 'ReelSnap में लिंक पेस्ट करें',
+        description:
+          'ऊपर दिए गए बॉक्स में लिंक पेस्ट करें और डाउनलोड करें पर क्लिक करें। सभी वीडियो और फोटो तुरंत तैयार हो जाएंगे।',
+      },
+      {
+        number: '03',
+        title: 'ओरिजिनल HD क्वालिटी में सेव करें',
+        description:
+          'प्रत्येक प्रीव्यू के नीचे डाउनलोड बटन दबाएं और सीधे अपनी गैलरी में MP4 या JPG फ़ाइल सेव करें।',
+      },
+    ],
+  },
+  formats: {
+    sectionTitle: 'हर पब्लिक Instagram फॉर्मेट के लिए तैयार',
+    sectionSubtitle: 'कोई पेड API नहीं, कोई वॉटरमार्क नहीं, और ओरिजिनल क्वालिटी।',
+    cards: [
+      {
+        title: 'HD MP4 में Reels और वीडियो',
+        meta: 'MP4 · ओरिजिनल ऑडियो सहित',
+        description: 'Instagram Reels और वीडियो को मूल HD रिज़ॉल्यूशन और साफ़ ऑडियो के साथ डाउनलोड करें।',
+      },
+      {
+        title: 'फुल-रिज़ॉल्यूशन पोस्ट फोटो',
+        meta: 'JPG · बिना क्वालिटी कम किए',
+        description: 'स्क्रीनशॉट के बजाय पोस्ट के ओरिजिनल हाई-क्वालिटी JPG फोटो सीधे सेव करें।',
+      },
+      {
+        title: 'मल्टी-स्लाइड कैरोसेल',
+        meta: 'फोटो और वीडियो · बैच सेव',
+        description: 'एक ही कैरोसेल लिंक से सभी फोटो और वीडियो स्लाइड एक साथ निकालें और सेव करें।',
+      },
+      {
+        title: 'सुरक्षित, फ्री और ग्लोबल',
+        meta: 'लॉगिन नहीं · 26 भाषाएँ',
+        description: 'कोई Instagram लॉगिन नहीं चाहिए और ऊपर से किसी भी देश की भाषा चुनी जा सकती है।',
+      },
+    ],
+  },
+  faq: {
+    sectionTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+    sectionSubtitle: 'Instagram वीडियो और फोटो डाउनलोड करने से जुड़े प्रमुख सवालों के जवाब।',
+    items: [
+      {
+        question: 'क्या ReelSnap पूरी तरह मुफ्त है?',
+        answer: 'हाँ, ReelSnap 100% मुफ्त है और इसमें किसी पेड API या सब्सक्रिप्शन की आवश्यकता नहीं है।',
+      },
+      {
+        question: 'क्या मैं वीडियो और फोटो दोनों डाउनलोड कर सकता हूँ?',
+        answer: 'हाँ, आप Reels, फीड वीडियो, फोटो और कैरोसेल पोस्ट सभी को HD MP4 और JPG में डाउनलोड कर सकते हैं।',
+      },
+      {
+        question: 'डाउनलोड फ़ाइलें डिवाइस में कहाँ सेव होती हैं?',
+        answer: 'Android और कंप्यूटर पर Downloads फ़ोल्डर में, तथा iPhone Safari में Files ऐप के Downloads फ़ोल्डर में सेव होती हैं।',
+      },
+      {
+        question: 'क्या प्राइवेट अकाउंट के पोस्ट डाउनलोड हो सकते हैं?',
+        answer: 'नहीं, प्राइवेसी नियमों का सम्मान करते हुए केवल पब्लिक Instagram लिंक ही डाउनलोड किए जा सकते हैं।',
+      },
+      {
+        question: 'क्या वीडियो पर कोई वॉटरमार्क आता है?',
+        answer: 'नहीं, कोई वॉटरमार्क नहीं आता। आपको सीधे मूल उच्च गुणवत्ता की फ़ाइल मिलती है।',
+      },
+      {
+        question: 'भाषा कैसे बदलें?',
+        answer: 'ऊपर दाईं ओर देश और भाषा सिलेक्टर पर क्लिक करें और अपनी पसंदीदा भाषा चुनें।',
+      },
+    ],
+  },
+  footer: {
+    disclaimer:
+      'ReelSnap एक स्वतंत्र वेब टूल है और Instagram या Meta से संबद्ध नहीं है। कृपया कॉपीराइट का सम्मान करें।',
+    globalLanguages: 'विश्व स्तर पर उपलब्ध भाषाएँ',
+    copyright: 'ReelSnap. फ्री Instagram मीडिया डाउनलोडर।',
+  },
+};
+
+const ES: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Descargador Gratis de Videos, Reels y Fotos de Instagram',
+    description:
+      'Descarga videos, Reels, fotos y carruseles de Instagram en HD MP4 y JPG gratis. Pega cualquier enlace público sin iniciar sesión ni marcas de agua.',
+  },
+  nav: {
+    downloader: 'Descargador',
+    howToUse: 'Cómo usar',
+    formats: 'Formatos',
+    faq: 'Preguntas',
+    selectLanguage: 'País e Idioma',
+    searchCountry: 'Buscar país o idioma...',
+  },
+  hero: {
+    headline: 'Descarga videos y fotos de Instagram en HD original',
+    subheadline:
+      'Pega cualquier enlace público de Reel, video, foto o carrusel de Instagram para guardar archivos MP4 y JPG gratis, sin registro ni marcas de agua.',
+    modeAll: 'Todo',
+    modeVideo: 'Videos y Reels',
+    modePhoto: 'Fotos',
+    modeCarousel: 'Carruseles',
+    inputPlaceholder: 'Pega aquí el enlace de Instagram (Reel, video o foto)...',
+    pasteButton: 'Pegar',
+    clearButton: 'Limpiar',
+    downloadButton: 'Descargar',
+    fetchingButton: 'Obteniendo...',
+    supportedNote: 'Compatible con Posts públicos, Reels, Fotos y Carruseles · Gratis siempre',
+    clipboardError: 'Acceso al portapapeles bloqueado. Usa Ctrl+V para pegar.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Listo para descargar',
+    videoLabel: 'Video HD · MP4',
+    photoLabel: 'Foto Original · JPG',
+    downloadVideo: 'Descargar Video',
+    downloadPhoto: 'Descargar Foto',
+    downloadAll: 'Descargar Todo',
+    downloading: 'Guardando...',
+    openOriginal: 'Abrir en Instagram',
+    itemsFound: 'archivos listos',
+    newSearch: 'Descargar otro enlace',
+  },
+  guide: {
+    sectionTitle: 'Cómo descargar videos y fotos de Instagram',
+    sectionSubtitle: 'Funciona en Android, iPhone, Windows y macOS directamente desde el navegador.',
+    steps: [
+      { number: '01', title: 'Copia el enlace de Instagram', description: 'Abre Instagram, toca Compartir en cualquier Reel, video o foto pública y selecciona Copiar enlace.' },
+      { number: '02', title: 'Pega el enlace en ReelSnap', description: 'Pega la URL en el campo superior y pulsa Descargar para extraer cada archivo.' },
+      { number: '03', title: 'Guarda en calidad HD', description: 'Pulsa Descargar Video o Descargar Foto para guardar el archivo MP4 o JPG en tu dispositivo.' },
+    ],
+  },
+  formats: {
+    sectionTitle: 'Compatible con cada formato público de Instagram',
+    sectionSubtitle: 'Sin APIs de pago, sin marcas de agua y con calidad original.',
+    cards: [
+      { title: 'Reels y Videos en MP4 HD', meta: 'MP4 · Audio original', description: 'Guarda Reels verticales y videos del feed en resolución original con audio sincronizado.' },
+      { title: 'Fotos en Máxima Resolución', meta: 'JPG · Sin compresión', description: 'Descarga imágenes nítidas directamente desde la publicación original sin capturas.' },
+      { title: 'Carruseles Múltiples', meta: 'Fotos y Videos · Lote', description: 'Pega un enlace de carrusel para obtener todas las diapositivas de una sola vez.' },
+      { title: 'Gratis, Privado y Global', meta: 'Sin cuenta · 26 idiomas', description: 'No requiere contraseña de Instagram y cambia el idioma según tu país.' },
+    ],
+  },
+  faq: {
+    sectionTitle: 'Preguntas frecuentes',
+    sectionSubtitle: 'Respuestas claras sobre cómo descargar videos y fotos de Instagram.',
+    items: [
+      { question: '¿ReelSnap es 100% gratuito?', answer: 'Sí. Es completamente gratis, sin suscripciones ni APIs de pago.' },
+      { question: '¿Puedo descargar tanto videos como imágenes?', answer: 'Sí, soporta Reels, videos, fotos individuales y carruseles mixtos.' },
+      { question: '¿Funciona con cuentas privadas?', answer: 'No. Por privacidad, solo procesamos publicaciones públicas de Instagram.' },
+      { question: '¿Los archivos tienen marca de agua?', answer: 'No. Descargas el archivo original limpio sin logotipos añadidos.' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnap es una herramienta independiente no afiliada a Instagram ni a Meta. Descarga únicamente contenido público con permiso.',
+    globalLanguages: 'Disponible en todo el mundo en',
+    copyright: 'ReelSnap. Descargador Gratis de Instagram.',
+  },
+};
+
+const PT: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Baixar Vídeos, Reels e Fotos do Instagram Grátis',
+    description:
+      'Baixe vídeos, Reels, fotos e carrosséis do Instagram em HD MP4 e JPG grátis. Cole qualquer link público sem login e sem marca d’água.',
+  },
+  nav: {
+    downloader: 'Baixar',
+    howToUse: 'Como usar',
+    formats: 'Formatos',
+    faq: 'Dúvidas',
+    selectLanguage: 'País e Idioma',
+    searchCountry: 'Buscar país ou idioma...',
+  },
+  hero: {
+    headline: 'Baixe vídeos e fotos do Instagram em HD original',
+    subheadline:
+      'Cole qualquer link público de Reel, vídeo, foto ou carrossel do Instagram para salvar arquivos MP4 e JPG grátis—sem login e sem marca d’água.',
+    modeAll: 'Tudo',
+    modeVideo: 'Vídeos e Reels',
+    modePhoto: 'Fotos',
+    modeCarousel: 'Carrosséis',
+    inputPlaceholder: 'Cole o link do post, Reel ou foto do Instagram aqui...',
+    pasteButton: 'Colar',
+    clearButton: 'Limpar',
+    downloadButton: 'Baixar',
+    fetchingButton: 'Buscando...',
+    supportedNote: 'Suporta Posts públicos, Reels, Fotos e Carrosséis · Grátis para sempre',
+    clipboardError: 'Acesso à área de transferência bloqueado. Use Ctrl+V para colar.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Pronto para baixar',
+    videoLabel: 'Vídeo HD · MP4',
+    photoLabel: 'Foto Original · JPG',
+    downloadVideo: 'Baixar Vídeo',
+    downloadPhoto: 'Baixar Foto',
+    downloadAll: 'Baixar Tudo',
+    downloading: 'Salvando...',
+    openOriginal: 'Abrir no Instagram',
+    itemsFound: 'arquivos prontos',
+    newSearch: 'Baixar outro link',
+  },
+  guide: {
+    sectionTitle: 'Como baixar vídeos e fotos do Instagram',
+    sectionSubtitle: 'Funciona no Android, iPhone, Windows e macOS direto no navegador.',
+    steps: [
+      { number: '01', title: 'Copie o link do Instagram', description: 'Abra o Instagram, toque em Compartilhar no Reel ou foto pública e escolha Copiar link.' },
+      { number: '02', title: 'Cole o link no ReelSnap', description: 'Cole o endereço no campo acima e clique em Baixar para extrair a mídia.' },
+      { number: '03', title: 'Salve em qualidade HD', description: 'Clique em Baixar Vídeo ou Baixar Foto para salvar o arquivo MP4 ou JPG no seu aparelho.' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnap é uma ferramenta independente sem vínculo com o Instagram ou a Meta.',
+    globalLanguages: 'Disponível globalmente em',
+    copyright: 'ReelSnap. Baixador Grátis de Instagram.',
+  },
+};
+
+const FR: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Téléchargeur Gratuit Vidéo, Reel et Photo Instagram',
+    description:
+      'Téléchargez gratuitement vidéos, Reels, photos et carrousels Instagram en HD MP4 et JPG. Collez un lien public sans connexion ni filigrane.',
+  },
+  nav: {
+    downloader: 'Téléchargeur',
+    howToUse: 'Guide',
+    formats: 'Formats',
+    faq: 'FAQ',
+    selectLanguage: 'Pays et Langue',
+    searchCountry: 'Rechercher un pays ou une langue...',
+  },
+  hero: {
+    headline: 'Téléchargez des vidéos et photos Instagram en HD',
+    subheadline:
+      'Collez le lien public d’un Reel, d’une vidéo, d’une photo ou d’un carrousel Instagram pour enregistrer des fichiers MP4 et JPG gratuitement.',
+    modeAll: 'Tout',
+    modeVideo: 'Vidéos & Reels',
+    modePhoto: 'Photos',
+    modeCarousel: 'Carrousels',
+    inputPlaceholder: 'Collez le lien Instagram ici...',
+    pasteButton: 'Coller',
+    clearButton: 'Effacer',
+    downloadButton: 'Télécharger',
+    fetchingButton: 'Chargement...',
+    supportedNote: 'Compatible Posts publics, Reels, Photos et Carrousels · 100% gratuit',
+    clipboardError: 'Accès au presse-papiers bloqué. Utilisez Ctrl+V.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Prêt au téléchargement',
+    downloadVideo: 'Télécharger la vidéo',
+    downloadPhoto: 'Télécharger la photo',
+    downloadAll: 'Tout télécharger',
+    downloading: 'Enregistrement...',
+    openOriginal: 'Ouvrir sur Instagram',
+    itemsFound: 'fichiers prêts',
+    newSearch: 'Autre lien',
+  },
+  guide: {
+    sectionTitle: 'Comment télécharger des vidéos et photos Instagram',
+    sectionSubtitle: 'Fonctionne sur Android, iPhone, Windows et Mac sans application.',
+    steps: [
+      { number: '01', title: 'Copiez le lien Instagram', description: 'Ouvrez Instagram, appuyez sur Partager sur un post public et choisissez Copier le lien.' },
+      { number: '02', title: 'Collez le lien dans ReelSnap', description: 'Collez l’URL dans la barre ci-dessus puis cliquez sur Télécharger.' },
+      { number: '03', title: 'Enregistrez en qualité HD', description: 'Cliquez sur le bouton de téléchargement pour sauvegarder le MP4 ou JPG sur votre appareil.' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnap est un outil indépendant non affilié à Instagram ou Meta.',
+    globalLanguages: 'Disponible dans le monde entier en',
+    copyright: 'ReelSnap. Téléchargeur Instagram Gratuit.',
+  },
+};
+
+const DE: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Kostenloser Instagram Video-, Reel- & Foto-Downloader',
+    description:
+      'Lade Instagram-Videos, Reels, Fotos und Karussells kostenlos in HD MP4 und JPG herunter. Link einfügen – ohne Login und ohne Wasserzeichen.',
+  },
+  nav: {
+    downloader: 'Downloader',
+    howToUse: 'Anleitung',
+    formats: 'Formate',
+    faq: 'FAQ',
+    selectLanguage: 'Land & Sprache',
+    searchCountry: 'Land oder Sprache suchen...',
+  },
+  hero: {
+    headline: 'Instagram-Videos und Fotos in Original-HD laden',
+    subheadline:
+      'Füge einen öffentlichen Instagram-Link für Reels, Videos, Fotos oder Karussells ein und speichere MP4- und JPG-Dateien kostenlos ohne Anmeldung.',
+    modeAll: 'Alle Medien',
+    modeVideo: 'Videos & Reels',
+    modePhoto: 'Fotos',
+    modeCarousel: 'Karussells',
+    inputPlaceholder: 'Instagram-Link hier einfügen...',
+    pasteButton: 'Einfügen',
+    clearButton: 'Leeren',
+    downloadButton: 'Herunterladen',
+    fetchingButton: 'Wird geladen...',
+    supportedNote: 'Unterstützt öffentliche Posts, Reels, Fotos & Karussells · Dauerhaft kostenlos',
+    clipboardError: 'Zwischenablage blockiert. Bitte mit Strg+V einfügen.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Bereit zum Download',
+    downloadVideo: 'Video laden',
+    downloadPhoto: 'Foto laden',
+    downloadAll: 'Alle laden',
+    downloading: 'Wird gespeichert...',
+    openOriginal: 'Auf Instagram öffnen',
+    itemsFound: 'Dateien bereit',
+    newSearch: 'Neuen Link laden',
+  },
+  guide: {
+    sectionTitle: 'So lädst du Instagram-Videos und Fotos herunter',
+    sectionSubtitle: 'Funktioniert direkt im Browser auf Android, iPhone, Windows und macOS.',
+    steps: [
+      { number: '01', title: 'Instagram-Link kopieren', description: 'Tippe bei einem öffentlichen Beitrag oder Reel auf Teilen und wähle Link kopieren.' },
+      { number: '02', title: 'Link in ReelSnap einfügen', description: 'Füge die URL oben ein und klicke auf Herunterladen.' },
+      { number: '03', title: 'In Original-HD speichern', description: 'Speichere MP4-Videos oder JPG-Fotos direkt auf deinem Gerät.' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnap ist ein unabhängiges Tool und steht in keiner Verbindung zu Instagram oder Meta.',
+    globalLanguages: 'Weltweit verfügbar in',
+    copyright: 'ReelSnap. Kostenloser Instagram-Downloader.',
+  },
+};
+
+const AR: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – تحميل فيديوهات وريلز وصور انستقرام مجاناً بجودة HD',
+    description:
+      'حمّل فيديوهات وريلز وصور انستقرام بجودة عالية MP4 وJPG مجاناً. الصق رابط المنشور العام بدون تسجيل دخول وبدون علامة مائية.',
+  },
+  nav: {
+    downloader: 'التحميل',
+    howToUse: 'طريقة الاستخدام',
+    formats: 'الصيغ',
+    faq: 'الأسئلة الشائعة',
+    selectLanguage: 'الدولة واللغة',
+    searchCountry: 'ابحث عن الدولة أو اللغة...',
+  },
+  hero: {
+    headline: 'تحميل فيديوهات وصور انستقرام بجودة HD الأصلية',
+    subheadline:
+      'الصق أي رابط عام لريلز أو فيديو أو صورة انستقرام بالأسفل لحفظ ملفات MP4 وJPG مجاناً—بدون تسجيل دخول وبدون علامة مائية.',
+    modeAll: 'الكل',
+    modeVideo: 'فيديو وريلز',
+    modePhoto: 'صور',
+    modeCarousel: 'ألبومات',
+    inputPlaceholder: 'الصق رابط منشور أو ريلز انستقرام هنا...',
+    pasteButton: 'لصق',
+    clearButton: 'مسح',
+    downloadButton: 'تحميل',
+    fetchingButton: 'جاري الجلب...',
+    supportedNote: 'يدعم المنشورات العامة، الريلز، الصور والألبومات · مجاني دائماً',
+    clipboardError: 'تم حظر الوصول للحافظة. استخدم اللصق اليدوي.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'جاهز للتحميل',
+    videoLabel: 'فيديو HD · MP4',
+    photoLabel: 'صورة أصلية · JPG',
+    downloadVideo: 'تحميل الفيديو',
+    downloadPhoto: 'تحميل الصورة',
+    downloadAll: 'تحميل الكل',
+    downloading: 'جاري الحفظ...',
+    openOriginal: 'فتح في انستقرام',
+    itemsFound: 'ملفات جاهزة',
+    newSearch: 'رابط آخر',
+  },
+  guide: {
+    sectionTitle: 'كيفية تحميل فيديوهات وصور انستقرام',
+    sectionSubtitle: 'يعمل مباشرة على أندرويد وآيفون والكمبيوتر بدون تثبيت أي تطبيق.',
+    steps: [
+      { number: '01', title: 'انسخ رابط انستقرام', description: 'افتح انستقرام واضغط على مشاركة في أي منشور أو ريلز عام ثم اختر نسخ الرابط.' },
+      { number: '02', title: 'الصق الرابط في ReelSnap', description: 'الصق الرابط في الخانة بالأعلى واضغط على زر تحميل.' },
+      { number: '03', title: 'احفظ بجودة عالية', description: 'اضغط على تحميل الفيديو أو الصورة لحفظ الملف مباشرة على جهازك.' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnap أداة مستقلة وغير تابعة لشركة انستقرام أو ميتا.',
+    globalLanguages: 'متوفر عالمياً باللغات',
+    copyright: 'ReelSnap. أداة تحميل انستقرام المجانية.',
+  },
+};
+
+const JA: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – 無料Instagram動画・リール・画像ダウンローダー',
+    description:
+      'Instagramの動画・リール・写真・カルーセルをHD MP4/JPGで無料保存。公開リンクを貼り付けるだけ、ログイン不要・透かしなし。',
+  },
+  nav: {
+    downloader: 'ダウンローダー',
+    howToUse: '使い方',
+    formats: '対応形式',
+    faq: 'よくある質問',
+    selectLanguage: '国と言語',
+    searchCountry: '国または言語を検索...',
+  },
+  hero: {
+    headline: 'Instagramの動画と写真を高画質HDで無料保存',
+    subheadline:
+      '公開されているInstagramリール・動画・写真・カルーセルのリンクを貼り付けるだけで、ログイン不要・透かしなしでMP4/JPGを保存できます。',
+    modeAll: 'すべて',
+    modeVideo: '動画・リール',
+    modePhoto: '写真',
+    modeCarousel: 'カルーセル',
+    inputPlaceholder: 'Instagramの投稿・リールURLを貼り付け...',
+    pasteButton: '貼り付け',
+    clearButton: 'クリア',
+    downloadButton: 'ダウンロード',
+    fetchingButton: '取得中...',
+    supportedNote: '公開投稿・リール・写真・複数スライド対応 · 完全無料',
+    clipboardError: 'クリップボードにアクセスできません。手動で貼り付けてください。',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'ダウンロード準備完了',
+    downloadVideo: '動画を保存',
+    downloadPhoto: '写真を保存',
+    downloadAll: 'すべて保存',
+    downloading: '保存中...',
+    openOriginal: 'Instagramで開く',
+    itemsFound: '件のファイル',
+    newSearch: '別のリンクを保存',
+  },
+  guide: {
+    sectionTitle: 'Instagram動画・写真の保存方法',
+    sectionSubtitle: 'アプリ不要でiPhone、Android、PCのブラウザからそのまま利用できます。',
+    steps: [
+      { number: '01', title: 'Instagramのリンクをコピー', description: '公開されている投稿やリールの共有メニューから「リンクをコピー」を選びます。' },
+      { number: '02', title: 'URLをReelSnapに貼り付け', description: '上の入力欄にリンクを貼り付けて「ダウンロード」をクリックします。' },
+      { number: '03', title: 'オリジナルHD画質で保存', description: 'プレビュー下の保存ボタンを押すとMP4やJPGが端末に保存されます。' },
+    ],
+  },
+  footer: {
+    disclaimer: 'ReelSnapは独立したウェブツールであり、InstagramやMetaとは関係ありません。',
+    globalLanguages: '対応言語',
+    copyright: 'ReelSnap. 無料Instagramダウンローダー。',
+  },
+};
+
+const KO: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – 무료 인스타그램 동영상·릴스·사진 다운로더',
+    description:
+      '인스타그램 동영상, 릴스, 사진, 캐러셀을 원본 HD MP4 및 JPG로 무료 다운로드하세요. 로그인 및 워터마크 없음.',
+  },
+  nav: {
+    downloader: '다운로더',
+    howToUse: '사용 방법',
+    formats: '지원 형식',
+    faq: 'FAQ',
+    selectLanguage: '국가 및 언어',
+    searchCountry: '국가 또는 언어 검색...',
+  },
+  hero: {
+    headline: '인스타그램 동영상과 사진을 원본 HD로 다운로드',
+    subheadline:
+      '공개 인스타그램 릴스, 동영상, 사진, 캐러셀 링크를 붙여넣어 로그인이나 워터마크 없이 무료로 MP4·JPG를 저장하세요.',
+    modeAll: '전체',
+    modeVideo: '동영상 · 릴스',
+    modePhoto: '사진',
+    modeCarousel: '캐러셀',
+    inputPlaceholder: '인스타그램 게시물 또는 릴스 링크를 붙여넣으세요...',
+    pasteButton: '붙여넣기',
+    clearButton: '지우기',
+    downloadButton: '다운로드',
+    fetchingButton: '불러오는 중...',
+    supportedNote: '공개 게시물, 릴스, 사진, 다중 슬라이드 지원 · 평생 무료',
+    clipboardError: '클립보드 접근이 차단되었습니다. 직접 붙여넣어 주세요.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: '다운로드 준비 완료',
+    downloadVideo: '동영상 저장',
+    downloadPhoto: '사진 저장',
+    downloadAll: '모두 저장',
+    downloading: '저장 중...',
+    openOriginal: '인스타그램에서 열기',
+    itemsFound: '개 파일 준비됨',
+    newSearch: '다른 링크 다운로드',
+  },
+  footer: {
+    disclaimer: 'ReelSnap은 독립적인 웹 도구이며 Instagram 또는 Meta와 제휴되어 있지 않습니다.',
+    globalLanguages: '지원 국가 및 언어',
+    copyright: 'ReelSnap. 무료 인스타그램 다운로더.',
+  },
+};
+
+const ID: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Download Video, Reels & Foto Instagram Gratis HD',
+    description:
+      'Unduh video, Reels, foto, dan carousel Instagram dalam kualitas HD MP4 dan JPG secara gratis tanpa login dan tanpa watermark.',
+  },
+  nav: {
+    downloader: 'Downloader',
+    howToUse: 'Cara Pakai',
+    formats: 'Format',
+    faq: 'FAQ',
+    selectLanguage: 'Negara & Bahasa',
+    searchCountry: 'Cari negara atau bahasa...',
+  },
+  hero: {
+    headline: 'Download video dan foto Instagram kualitas HD asli',
+    subheadline:
+      'Tempel tautan publik Instagram Reel, video, foto, atau carousel di bawah ini untuk menyimpan file MP4 dan JPG secara gratis tanpa login.',
+    modeAll: 'Semua',
+    modeVideo: 'Video & Reels',
+    modePhoto: 'Foto',
+    modeCarousel: 'Carousel',
+    inputPlaceholder: 'Tempel tautan postingan, Reel, atau foto Instagram...',
+    pasteButton: 'Tempel',
+    clearButton: 'Hapus',
+    downloadButton: 'Download',
+    fetchingButton: 'Memproses...',
+    supportedNote: 'Mendukung Post publik, Reels, Foto & Carousel · Gratis selamanya',
+    clipboardError: 'Akses clipboard diblokir. Tempel tautan secara manual.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Siap diunduh',
+    downloadVideo: 'Download Video',
+    downloadPhoto: 'Download Foto',
+    downloadAll: 'Download Semua',
+    downloading: 'Menyimpan...',
+    openOriginal: 'Buka di Instagram',
+    itemsFound: 'file siap',
+    newSearch: 'Tautan lain',
+  },
+  footer: {
+    disclaimer: 'ReelSnap adalah alat independen dan tidak berafiliasi dengan Instagram atau Meta.',
+    globalLanguages: 'Tersedia di seluruh dunia dalam',
+    copyright: 'ReelSnap. Downloader Instagram Gratis.',
+  },
+};
+
+const TR: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Ücretsiz Instagram Video, Reels ve Fotoğraf İndirici',
+    description:
+      'Instagram videolarını, Reels, fotoğraf ve karuselleri ücretsiz HD MP4 ve JPG olarak indirin. Giriş yok, filigran yok.',
+  },
+  nav: {
+    downloader: 'İndirici',
+    howToUse: 'Nasıl Kullanılır',
+    formats: 'Formatlar',
+    faq: 'SSS',
+    selectLanguage: 'Ülke ve Dil',
+    searchCountry: 'Ülke veya dil ara...',
+  },
+  hero: {
+    headline: 'Instagram video ve fotoğraflarını orijinal HD indir',
+    subheadline:
+      'Herkese açık Instagram Reels, video, fotoğraf veya karusel bağlantısını yapıştırarak MP4 ve JPG dosyalarını ücretsiz kaydedin.',
+    modeAll: 'Tümü',
+    modeVideo: 'Video & Reels',
+    modePhoto: 'Fotoğraflar',
+    modeCarousel: 'Karusel',
+    inputPlaceholder: 'Instagram gönderi veya Reels bağlantısını yapıştırın...',
+    pasteButton: 'Yapıştır',
+    clearButton: 'Temizle',
+    downloadButton: 'İndir',
+    fetchingButton: 'Alınıyor...',
+    supportedNote: 'Herkese açık Gönderi, Reels, Fotoğraf ve Karusel · Tamamen ücretsiz',
+    clipboardError: 'Pano erişimi engellendi. Bağlantıyı manuel yapıştırın.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'İndirmeye hazır',
+    downloadVideo: 'Videoyu İndir',
+    downloadPhoto: 'Fotoğrafı İndir',
+    downloadAll: 'Tümünü İndir',
+    downloading: 'Kaydediliyor...',
+    openOriginal: 'Instagram’da Aç',
+    itemsFound: 'dosya hazır',
+    newSearch: 'Başka bağlantı indir',
+  },
+  footer: {
+    disclaimer: 'ReelSnap bağımsız bir araçtır ve Instagram veya Meta ile bağlantılı değildir.',
+    globalLanguages: 'Dünya çapında desteklenen diller',
+    copyright: 'ReelSnap. Ücretsiz Instagram İndirici.',
+  },
+};
+
+const IT: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Scarica Video, Reel e Foto Instagram Gratis in HD',
+    description:
+      'Scarica video, Reel, foto e caroselli Instagram in HD MP4 e JPG gratis. Incolla un link pubblico senza login né filigrana.',
+  },
+  nav: {
+    downloader: 'Downloader',
+    howToUse: 'Come funziona',
+    formats: 'Formati',
+    faq: 'FAQ',
+    selectLanguage: 'Paese e Lingua',
+    searchCountry: 'Cerca paese o lingua...',
+  },
+  hero: {
+    headline: 'Scarica video e foto Instagram in HD originale',
+    subheadline:
+      'Incolla qualsiasi link pubblico di Reel, video, foto o carosello Instagram per salvare file MP4 e JPG gratis, senza login né filigrana.',
+    modeAll: 'Tutto',
+    modeVideo: 'Video e Reel',
+    modePhoto: 'Foto',
+    modeCarousel: 'Caroselli',
+    inputPlaceholder: 'Incolla qui il link del post o Reel Instagram...',
+    pasteButton: 'Incolla',
+    clearButton: 'Cancella',
+    downloadButton: 'Scarica',
+    fetchingButton: 'Caricamento...',
+    supportedNote: 'Supporta Post pubblici, Reel, Foto e Caroselli · Gratis per sempre',
+    clipboardError: 'Accesso agli appunti bloccato. Incolla manualmente con Ctrl+V.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Pronto per il download',
+    downloadVideo: 'Scarica Video',
+    downloadPhoto: 'Scarica Foto',
+    downloadAll: 'Scarica Tutto',
+    downloading: 'Salvataggio...',
+    openOriginal: 'Apri su Instagram',
+    itemsFound: 'file pronti',
+    newSearch: 'Nuovo link',
+  },
+  footer: {
+    disclaimer: 'ReelSnap è uno strumento indipendente non affiliato a Instagram o Meta.',
+    globalLanguages: 'Disponibile in tutto il mondo in',
+    copyright: 'ReelSnap. Downloader Instagram Gratis.',
+  },
+};
+
+const RU: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Бесплатный загрузчик видео, Reels и фото Instagram',
+    description:
+      'Скачивайте видео, Reels, фото и карусели из Instagram в HD MP4 и JPG бесплатно. Без входа в аккаунт и без водяных знаков.',
+  },
+  nav: {
+    downloader: 'Загрузчик',
+    howToUse: 'Инструкция',
+    formats: 'Форматы',
+    faq: 'Вопросы',
+    selectLanguage: 'Страна и язык',
+    searchCountry: 'Поиск страны или языка...',
+  },
+  hero: {
+    headline: 'Скачивайте видео и фото из Instagram в HD качестве',
+    subheadline:
+      'Вставьте публичную ссылку на Reel, видео, фото или карусель Instagram, чтобы бесплатно сохранить MP4 и JPG без входа и водяных знаков.',
+    modeAll: 'Все медиа',
+    modeVideo: 'Видео и Reels',
+    modePhoto: 'Фото',
+    modeCarousel: 'Карусели',
+    inputPlaceholder: 'Вставьте ссылку на пост или Reel Instagram...',
+    pasteButton: 'Вставить',
+    clearButton: 'Очистить',
+    downloadButton: 'Скачать',
+    fetchingButton: 'Загрузка...',
+    supportedNote: 'Поддержка публичных постов, Reels, фото и каруселей · Бесплатно',
+    clipboardError: 'Доступ к буферу обмена запрещён. Вставьте ссылку вручную.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Готово к скачиванию',
+    downloadVideo: 'Скачать видео',
+    downloadPhoto: 'Скачать фото',
+    downloadAll: 'Скачать всё',
+    downloading: 'Сохранение...',
+    openOriginal: 'Открыть в Instagram',
+    itemsFound: 'файлов готово',
+    newSearch: 'Другая ссылка',
+  },
+  footer: {
+    disclaimer: 'ReelSnap — независимый инструмент, не связанный с Instagram или Meta.',
+    globalLanguages: 'Доступно по всему миру на языках',
+    copyright: 'ReelSnap. Бесплатный загрузчик Instagram.',
+  },
+};
+
+const BHO: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Instagram वीडियो, Reels आ फोटो फ्री में HD में डाउनलोड करीं',
+    description:
+      'Instagram के वीडियो, Reels, फोटो आ कैरोसेल HD MP4 आ JPG में फ्री में डाउनलोड करीं. कवनो पब्लिक लिंक पेस्ट करीं—लॉगिन के जरूरत नइखे, वाटरमार्क नइखे.',
+  },
+  nav: {
+    downloader: 'डाउनलोडर',
+    howToUse: 'कइसे इस्तेमाल करीं',
+    formats: 'फॉर्मेट',
+    faq: 'सवाल-जवाब',
+    selectLanguage: 'देश आ भाषा',
+    searchCountry: 'देश भा भाषा खोजीं...',
+  },
+  hero: {
+    headline: 'Instagram के वीडियो आ फोटो असली HD में डाउनलोड करीं',
+    subheadline:
+      'कवनो पब्लिक Instagram Reel, वीडियो, फोटो भा कैरोसेल के लिंक पेस्ट करीं आ MP4 आ JPG फाइल फ्री में सेव करीं, लॉगिन आ वाटरमार्क के बिना.',
+    modeAll: 'सब',
+    modeVideo: 'वीडियो आ Reels',
+    modePhoto: 'फोटो',
+    modeCarousel: 'कैरोसेल',
+    inputPlaceholder: 'Instagram पोस्ट, Reel भा फोटो के लिंक इहाँ पेस्ट करीं...',
+    pasteButton: 'पेस्ट करीं',
+    clearButton: 'मिटाईं',
+    downloadButton: 'डाउनलोड करीं',
+    fetchingButton: 'ले आवत बा...',
+    supportedNote: 'पब्लिक पोस्ट, Reels, फोटो आ कैरोसेल के सपोर्ट · हमेशा फ्री',
+    clipboardError: 'क्लिपबोर्ड के एक्सेस बंद बा. Ctrl+V से पेस्ट करीं.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'डाउनलोड खातिर तइयार',
+    downloadVideo: 'वीडियो डाउनलोड करीं',
+    downloadPhoto: 'फोटो डाउनलोड करीं',
+    downloadAll: 'सब डाउनलोड करीं',
+    downloading: 'सेव हो रहल बा...',
+    openOriginal: 'Instagram पर खोलीं',
+    itemsFound: 'फाइल तइयार बा',
+    newSearch: 'नया लिंक',
+  },
+  footer: {
+    disclaimer: 'ReelSnap एगो स्वतंत्र वेब टूल ह आ Instagram भा Meta से जुड़ल नइखे.',
+    globalLanguages: 'पूरा दुनिया में उपलब्ध भाषा',
+    copyright: 'ReelSnap. फ्री Instagram मीडिया डाउनलोडर.',
+  },
+};
+
+const CS: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Stáhněte videa, Reels a fotky z Instagramu zdarma v HD',
+    description:
+      'Stahujte videa, Reels, fotky a karusely z Instagramu v HD MP4 a JPG zdarma. Vložte veřejný odkaz bez přihlášení a bez vodoznaku.',
+  },
+  nav: {
+    downloader: 'Stahovač',
+    howToUse: 'Návod',
+    formats: 'Formáty',
+    faq: 'FAQ',
+    selectLanguage: 'Země a jazyk',
+    searchCountry: 'Hledat zemi nebo jazyk...',
+  },
+  hero: {
+    headline: 'Stahujte videa a fotky z Instagramu v původním HD',
+    subheadline:
+      'Vložte libovolný veřejný odkaz na Reel, video, fotku nebo karusel z Instagramu a uložte soubory MP4 a JPG zdarma, bez přihlášení a vodoznaku.',
+    modeAll: 'Vše',
+    modeVideo: 'Videa a Reels',
+    modePhoto: 'Fotky',
+    modeCarousel: 'Karusely',
+    inputPlaceholder: 'Sem vložte odkaz na příspěvek, Reel nebo fotku z Instagramu...',
+    pasteButton: 'Vložit',
+    clearButton: 'Smazat',
+    downloadButton: 'Stáhnout',
+    fetchingButton: 'Načítání...',
+    supportedNote: 'Podporuje veřejné příspěvky, Reels, fotky a karusely · Navždy zdarma',
+    clipboardError: 'Přístup ke schránce je zablokován. Vložte pomocí Ctrl+V.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Připraveno ke stažení',
+    downloadVideo: 'Stáhnout video',
+    downloadPhoto: 'Stáhnout fotku',
+    downloadAll: 'Stáhnout vše',
+    downloading: 'Ukládání...',
+    openOriginal: 'Otevřít na Instagramu',
+    itemsFound: 'souborů připraveno',
+    newSearch: 'Další odkaz',
+  },
+  footer: {
+    disclaimer: 'ReelSnap je nezávislý webový nástroj a není spojen s Instagramem ani Metou.',
+    globalLanguages: 'Dostupné po celém světě v jazycích',
+    copyright: 'ReelSnap. Bezplatný stahovač médií z Instagramu.',
+  },
+};
+
+const FA: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – دانلود رایگان ویدیو، ریلز و عکس اینستاگرام با کیفیت HD',
+    description:
+      'ویدیو، ریلز، عکس و کاروسل اینستاگرام را رایگان با کیفیت HD در قالب MP4 و JPG دانلود کنید. هر لینک عمومی را بدون ورود و بدون واترمارک جای‌گذاری کنید.',
+  },
+  nav: {
+    downloader: 'دانلودر',
+    howToUse: 'راهنما',
+    formats: 'قالب‌ها',
+    faq: 'سوالات متداول',
+    selectLanguage: 'کشور و زبان',
+    searchCountry: 'جستجوی کشور یا زبان...',
+  },
+  hero: {
+    headline: 'ویدیوها و عکس‌های اینستاگرام را با کیفیت اصلی HD دانلود کنید',
+    subheadline:
+      'لینک عمومی هر ریل، ویدیو، عکس یا کاروسل اینستاگرام را جای‌گذاری کنید و فایل‌های MP4 و JPG را رایگان، بدون ورود و بدون واترمارک ذخیره کنید.',
+    modeAll: 'همه',
+    modeVideo: 'ویدیو و ریلز',
+    modePhoto: 'عکس‌ها',
+    modeCarousel: 'کاروسل‌ها',
+    inputPlaceholder: 'لینک پست، ریل یا عکس اینستاگرام را اینجا جای‌گذاری کنید...',
+    pasteButton: 'چسباندن',
+    clearButton: 'پاک کردن',
+    downloadButton: 'دانلود',
+    fetchingButton: 'در حال دریافت...',
+    supportedNote: 'پشتیبانی از پست‌های عمومی، ریلز، عکس و کاروسل · همیشه رایگان',
+    clipboardError: 'دسترسی به کلیپ‌بورد مسدود است. از Ctrl+V استفاده کنید.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'آماده دانلود',
+    downloadVideo: 'دانلود ویدیو',
+    downloadPhoto: 'دانلود عکس',
+    downloadAll: 'دانلود همه',
+    downloading: 'در حال ذخیره...',
+    openOriginal: 'باز کردن در اینستاگرام',
+    itemsFound: 'فایل آماده',
+    newSearch: 'لینک دیگر',
+  },
+  footer: {
+    disclaimer: 'ReelSnap یک ابزار وب مستقل است و با اینستاگرام یا متا ارتباطی ندارد.',
+    globalLanguages: 'در سراسر جهان به زبان‌های',
+    copyright: 'ReelSnap. دانلودر رایگان رسانه اینستاگرام.',
+  },
+};
+
+const NL: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Gratis Instagram-video’s, Reels en foto’s downloaden in HD',
+    description:
+      'Download Instagram-video’s, Reels, foto’s en carrousels gratis in HD MP4 en JPG. Plak een openbare link zonder inloggen en zonder watermerk.',
+  },
+  nav: {
+    downloader: 'Downloader',
+    howToUse: 'Hoe werkt het',
+    formats: 'Formaten',
+    faq: 'FAQ',
+    selectLanguage: 'Land en taal',
+    searchCountry: 'Zoek land of taal...',
+  },
+  hero: {
+    headline: 'Download Instagram-video’s en foto’s in originele HD',
+    subheadline:
+      'Plak een openbare Instagram-link naar een Reel, video, foto of carrousel en bewaar MP4- en JPG-bestanden gratis, zonder inloggen en zonder watermerk.',
+    modeAll: 'Alles',
+    modeVideo: 'Video’s en Reels',
+    modePhoto: 'Foto’s',
+    modeCarousel: 'Carrousels',
+    inputPlaceholder: 'Plak hier je Instagram-link (post, Reel of foto)...',
+    pasteButton: 'Plakken',
+    clearButton: 'Wissen',
+    downloadButton: 'Downloaden',
+    fetchingButton: 'Ophalen...',
+    supportedNote: 'Ondersteunt openbare posts, Reels, foto’s en carrousels · Altijd gratis',
+    clipboardError: 'Toegang tot klembord geblokkeerd. Gebruik Ctrl+V om te plakken.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Klaar om te downloaden',
+    downloadVideo: 'Video downloaden',
+    downloadPhoto: 'Foto downloaden',
+    downloadAll: 'Alles downloaden',
+    downloading: 'Opslaan...',
+    openOriginal: 'Openen op Instagram',
+    itemsFound: 'bestanden klaar',
+    newSearch: 'Nieuwe link',
+  },
+  footer: {
+    disclaimer: 'ReelSnap is een onafhankelijke webtool en is niet verbonden met Instagram of Meta.',
+    globalLanguages: 'Wereldwijd beschikbaar in',
+    copyright: 'ReelSnap. Gratis Instagram-mediadownloader.',
+  },
+};
+
+const PL: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Pobieraj filmy, Reelsy i zdjęcia z Instagrama za darmo w HD',
+    description:
+      'Pobieraj filmy, Reelsy, zdjęcia i karuzele z Instagrama w HD MP4 i JPG za darmo. Wklej publiczny link bez logowania i bez znaku wodnego.',
+  },
+  nav: {
+    downloader: 'Pobieranie',
+    howToUse: 'Jak używać',
+    formats: 'Formaty',
+    faq: 'FAQ',
+    selectLanguage: 'Kraj i język',
+    searchCountry: 'Szukaj kraju lub języka...',
+  },
+  hero: {
+    headline: 'Pobieraj filmy i zdjęcia z Instagrama w oryginalnym HD',
+    subheadline:
+      'Wklej publiczny link do Reela, filmu, zdjęcia lub karuzeli z Instagrama, aby zapisać pliki MP4 i JPG za darmo, bez logowania i znaku wodnego.',
+    modeAll: 'Wszystko',
+    modeVideo: 'Filmy i Reelsy',
+    modePhoto: 'Zdjęcia',
+    modeCarousel: 'Karuzele',
+    inputPlaceholder: 'Wklej tutaj link do posta, Reela lub zdjęcia z Instagrama...',
+    pasteButton: 'Wklej',
+    clearButton: 'Wyczyść',
+    downloadButton: 'Pobierz',
+    fetchingButton: 'Pobieranie danych...',
+    supportedNote: 'Obsługuje publiczne posty, Reelsy, zdjęcia i karuzele · Zawsze za darmo',
+    clipboardError: 'Dostęp do schowka zablokowany. Wklej za pomocą Ctrl+V.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Gotowe do pobrania',
+    downloadVideo: 'Pobierz film',
+    downloadPhoto: 'Pobierz zdjęcie',
+    downloadAll: 'Pobierz wszystko',
+    downloading: 'Zapisywanie...',
+    openOriginal: 'Otwórz na Instagramie',
+    itemsFound: 'plików gotowych',
+    newSearch: 'Nowy link',
+  },
+  footer: {
+    disclaimer: 'ReelSnap to niezależne narzędzie internetowe niezwiązane z Instagramem ani Metą.',
+    globalLanguages: 'Dostępne na całym świecie w językach',
+    copyright: 'ReelSnap. Darmowy pobieracz mediów z Instagrama.',
+  },
+};
+
+const RO: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Descarcă gratuit videoclipuri, Reels și fotografii Instagram în HD',
+    description:
+      'Descarcă videoclipuri, Reels, fotografii și carusele Instagram în HD MP4 și JPG, gratuit. Lipește orice link public, fără autentificare și fără filigran.',
+  },
+  nav: {
+    downloader: 'Descărcare',
+    howToUse: 'Cum se folosește',
+    formats: 'Formate',
+    faq: 'Întrebări',
+    selectLanguage: 'Țară și limbă',
+    searchCountry: 'Caută țară sau limbă...',
+  },
+  hero: {
+    headline: 'Descarcă videoclipuri și fotografii Instagram în HD original',
+    subheadline:
+      'Lipește orice link public de Reel, videoclip, fotografie sau carusel Instagram pentru a salva fișiere MP4 și JPG gratuit, fără autentificare și fără filigran.',
+    modeAll: 'Tot',
+    modeVideo: 'Videoclipuri și Reels',
+    modePhoto: 'Fotografii',
+    modeCarousel: 'Carusele',
+    inputPlaceholder: 'Lipește aici linkul postării, Reelului sau fotografiei Instagram...',
+    pasteButton: 'Lipește',
+    clearButton: 'Șterge',
+    downloadButton: 'Descarcă',
+    fetchingButton: 'Se încarcă...',
+    supportedNote: 'Acceptă postări publice, Reels, fotografii și carusele · Gratuit pentru totdeauna',
+    clipboardError: 'Acces la clipboard blocat. Folosește Ctrl+V pentru a lipi.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Gata de descărcare',
+    downloadVideo: 'Descarcă videoclipul',
+    downloadPhoto: 'Descarcă fotografia',
+    downloadAll: 'Descarcă tot',
+    downloading: 'Se salvează...',
+    openOriginal: 'Deschide pe Instagram',
+    itemsFound: 'fișiere gata',
+    newSearch: 'Link nou',
+  },
+  footer: {
+    disclaimer: 'ReelSnap este un instrument web independent și nu este afiliat cu Instagram sau Meta.',
+    globalLanguages: 'Disponibil în întreaga lume în',
+    copyright: 'ReelSnap. Descărcător gratuit de media Instagram.',
+  },
+};
+
+const SK: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Stiahnite videá, Reels a fotky z Instagramu zadarmo v HD',
+    description:
+      'Sťahujte videá, Reels, fotky a karusely z Instagramu v HD MP4 a JPG zadarmo. Vložte verejný odkaz bez prihlásenia a bez vodoznaku.',
+  },
+  nav: {
+    downloader: 'Sťahovač',
+    howToUse: 'Návod',
+    formats: 'Formáty',
+    faq: 'FAQ',
+    selectLanguage: 'Krajina a jazyk',
+    searchCountry: 'Hľadať krajinu alebo jazyk...',
+  },
+  hero: {
+    headline: 'Sťahujte videá a fotky z Instagramu v pôvodnom HD',
+    subheadline:
+      'Vložte ľubovoľný verejný odkaz na Reel, video, fotku alebo karusel z Instagramu a uložte súbory MP4 a JPG zadarmo, bez prihlásenia a vodoznaku.',
+    modeAll: 'Všetko',
+    modeVideo: 'Videá a Reels',
+    modePhoto: 'Fotky',
+    modeCarousel: 'Karusely',
+    inputPlaceholder: 'Sem vložte odkaz na príspevok, Reel alebo fotku z Instagramu...',
+    pasteButton: 'Vložiť',
+    clearButton: 'Vymazať',
+    downloadButton: 'Stiahnuť',
+    fetchingButton: 'Načítavanie...',
+    supportedNote: 'Podporuje verejné príspevky, Reels, fotky a karusely · Navždy zadarmo',
+    clipboardError: 'Prístup do schránky je zablokovaný. Vložte pomocou Ctrl+V.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Pripravené na stiahnutie',
+    downloadVideo: 'Stiahnuť video',
+    downloadPhoto: 'Stiahnuť fotku',
+    downloadAll: 'Stiahnuť všetko',
+    downloading: 'Ukladanie...',
+    openOriginal: 'Otvoriť na Instagrame',
+    itemsFound: 'súborov pripravených',
+    newSearch: 'Ďalší odkaz',
+  },
+  footer: {
+    disclaimer: 'ReelSnap je nezávislý webový nástroj a nie je spojený s Instagramom ani Metou.',
+    globalLanguages: 'Dostupné po celom svete v jazykoch',
+    copyright: 'ReelSnap. Bezplatný sťahovač médií z Instagramu.',
+  },
+};
+
+const SV: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Ladda ner Instagram-videor, Reels och foton gratis i HD',
+    description:
+      'Ladda ner Instagram-videor, Reels, foton och karuseller i HD MP4 och JPG gratis. Klistra in valfri offentlig länk utan inloggning och utan vattenstämpel.',
+  },
+  nav: {
+    downloader: 'Nedladdare',
+    howToUse: 'Så fungerar det',
+    formats: 'Format',
+    faq: 'FAQ',
+    selectLanguage: 'Land och språk',
+    searchCountry: 'Sök land eller språk...',
+  },
+  hero: {
+    headline: 'Ladda ner Instagram-videor och foton i original-HD',
+    subheadline:
+      'Klistra in en offentlig Instagram-länk till en Reel, video, bild eller karusell och spara MP4- och JPG-filer gratis, utan inloggning och vattenstämpel.',
+    modeAll: 'Alla',
+    modeVideo: 'Videor och Reels',
+    modePhoto: 'Foton',
+    modeCarousel: 'Karuseller',
+    inputPlaceholder: 'Klistra in länken till Instagram-inlägget, Reel eller foto här...',
+    pasteButton: 'Klistra in',
+    clearButton: 'Rensa',
+    downloadButton: 'Ladda ner',
+    fetchingButton: 'Hämtar...',
+    supportedNote: 'Stöder offentliga inlägg, Reels, foton och karuseller · Alltid gratis',
+    clipboardError: 'Åtkomst till urklipp blockerad. Använd Ctrl+V för att klistra in.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Redo att ladda ner',
+    downloadVideo: 'Ladda ner video',
+    downloadPhoto: 'Ladda ner foto',
+    downloadAll: 'Ladda ner allt',
+    downloading: 'Sparar...',
+    openOriginal: 'Öppna på Instagram',
+    itemsFound: 'filer redo',
+    newSearch: 'Ny länk',
+  },
+  footer: {
+    disclaimer: 'ReelSnap är ett oberoende webbverktyg och är inte knutet till Instagram eller Meta.',
+    globalLanguages: 'Tillgängligt över hela världen på',
+    copyright: 'ReelSnap. Gratis nedladdare för Instagram-media.',
+  },
+};
+
+const VI: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Tải Video, Reels và Ảnh Instagram Miễn Phí Chất Lượng HD',
+    description:
+      'Tải video, Reels, ảnh và carousel Instagram chất lượng HD MP4 và JPG miễn phí. Dán bất kỳ liên kết công khai nào, không cần đăng nhập, không có watermark.',
+  },
+  nav: {
+    downloader: 'Trình tải',
+    howToUse: 'Hướng dẫn',
+    formats: 'Định dạng',
+    faq: 'FAQ',
+    selectLanguage: 'Quốc gia & Ngôn ngữ',
+    searchCountry: 'Tìm quốc gia hoặc ngôn ngữ...',
+  },
+  hero: {
+    headline: 'Tải video và ảnh Instagram chất lượng HD gốc',
+    subheadline:
+      'Dán liên kết công khai của bất kỳ Reel, video, ảnh hoặc carousel Instagram nào để lưu tệp MP4 và JPG miễn phí, không cần đăng nhập và không có watermark.',
+    modeAll: 'Tất cả',
+    modeVideo: 'Video & Reels',
+    modePhoto: 'Ảnh',
+    modeCarousel: 'Carousel',
+    inputPlaceholder: 'Dán liên kết bài viết, Reel hoặc ảnh Instagram vào đây...',
+    pasteButton: 'Dán',
+    clearButton: 'Xóa',
+    downloadButton: 'Tải xuống',
+    fetchingButton: 'Đang lấy...',
+    supportedNote: 'Hỗ trợ bài đăng công khai, Reels, ảnh và carousel · Miễn phí mãi mãi',
+    clipboardError: 'Quyền truy cập bộ nhớ tạm bị chặn. Hãy dùng Ctrl+V để dán.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Sẵn sàng tải xuống',
+    downloadVideo: 'Tải video',
+    downloadPhoto: 'Tải ảnh',
+    downloadAll: 'Tải tất cả',
+    downloading: 'Đang lưu...',
+    openOriginal: 'Mở trên Instagram',
+    itemsFound: 'tệp sẵn sàng',
+    newSearch: 'Liên kết mới',
+  },
+  footer: {
+    disclaimer: 'ReelSnap là công cụ web độc lập, không liên kết với Instagram hoặc Meta.',
+    globalLanguages: 'Có mặt trên toàn thế giới bằng',
+    copyright: 'ReelSnap. Trình tải phương tiện Instagram miễn phí.',
+  },
+};
+
+const ZH: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – 免费下载 Instagram 视频、Reels 和照片（高清）',
+    description:
+      '免费下载 HD MP4 和 JPG 格式的 Instagram 视频、Reels、照片和轮播图。粘贴任意公开链接，无需登录，无水印。',
+  },
+  nav: {
+    downloader: '下载器',
+    howToUse: '使用方法',
+    formats: '格式',
+    faq: '常见问题',
+    selectLanguage: '国家和语言',
+    searchCountry: '搜索国家或语言...',
+  },
+  hero: {
+    headline: '下载原画质高清 Instagram 视频和照片',
+    subheadline:
+      '粘贴任意公开的 Instagram Reel、视频、照片或轮播图链接，即可免费保存 MP4 和 JPG 文件，无需登录，无水印。',
+    modeAll: '全部',
+    modeVideo: '视频和 Reels',
+    modePhoto: '照片',
+    modeCarousel: '轮播图',
+    inputPlaceholder: '在此粘贴 Instagram 帖子、Reel 或照片链接...',
+    pasteButton: '粘贴',
+    clearButton: '清除',
+    downloadButton: '下载',
+    fetchingButton: '获取中...',
+    supportedNote: '支持公开帖子、Reels、照片和轮播图 · 永久免费',
+    clipboardError: '剪贴板访问被阻止，请使用 Ctrl+V 粘贴。',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: '可以下载了',
+    downloadVideo: '下载视频',
+    downloadPhoto: '下载照片',
+    downloadAll: '全部下载',
+    downloading: '保存中...',
+    openOriginal: '在 Instagram 中打开',
+    itemsFound: '个文件已就绪',
+    newSearch: '新链接',
+  },
+  footer: {
+    disclaimer: 'ReelSnap 是独立的网页工具，与 Instagram 或 Meta 无关。',
+    globalLanguages: '全球可用语言',
+    copyright: 'ReelSnap. 免费 Instagram 媒体下载器。',
+  },
+};
+
+const MS: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – Muat Turun Video, Reels dan Foto Instagram Percuma dalam HD',
+    description:
+      'Muat turun video, Reels, foto dan karusel Instagram dalam HD MP4 dan JPG secara percuma. Tampal sebarang pautan awam tanpa log masuk dan tanpa watermark.',
+  },
+  nav: {
+    downloader: 'Pemuat Turun',
+    howToUse: 'Cara guna',
+    formats: 'Format',
+    faq: 'Soalan Lazim',
+    selectLanguage: 'Negara & Bahasa',
+    searchCountry: 'Cari negara atau bahasa...',
+  },
+  hero: {
+    headline: 'Muat turun video dan foto Instagram dalam HD asal',
+    subheadline:
+      'Tampal sebarang pautan awam Reel, video, foto atau karusel Instagram untuk menyimpan fail MP4 dan JPG secara percuma, tanpa log masuk dan tanpa watermark.',
+    modeAll: 'Semua',
+    modeVideo: 'Video & Reels',
+    modePhoto: 'Foto',
+    modeCarousel: 'Karusel',
+    inputPlaceholder: 'Tampal pautan siaran, Reel atau foto Instagram di sini...',
+    pasteButton: 'Tampal',
+    clearButton: 'Kosongkan',
+    downloadButton: 'Muat turun',
+    fetchingButton: 'Mendapatkan...',
+    supportedNote: 'Menyokong siaran awam, Reels, foto dan karusel · Percuma selamanya',
+    clipboardError: 'Akses papan keratan disekat. Gunakan Ctrl+V untuk menampal.',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'Sedia untuk dimuat turun',
+    downloadVideo: 'Muat Turun Video',
+    downloadPhoto: 'Muat Turun Foto',
+    downloadAll: 'Muat Turun Semua',
+    downloading: 'Menyimpan...',
+    openOriginal: 'Buka di Instagram',
+    itemsFound: 'fail sedia',
+    newSearch: 'Pautan baharu',
+  },
+  footer: {
+    disclaimer: 'ReelSnap ialah alat web bebas dan tidak berkaitan dengan Instagram atau Meta.',
+    globalLanguages: 'Tersedia di seluruh dunia dalam',
+    copyright: 'ReelSnap. Pemuat Turun Media Instagram Percuma.',
+  },
+};
+
+const TH: TranslationPack = {
+  ...EN,
+  seo: {
+    title: 'ReelSnap – ดาวน์โหลดวิดีโอ Reels และรูปภาพ Instagram ฟรี คุณภาพ HD',
+    description:
+      'ดาวน์โหลดวิดีโอ Reels รูปภาพ และแคโรเซลของ Instagram ฟรีในรูปแบบ HD MP4 และ JPG เพียงวางลิงก์สาธารณะ ไม่ต้องเข้าสู่ระบบ ไม่มีลายน้ำ',
+  },
+  nav: {
+    downloader: 'ดาวน์โหลด',
+    howToUse: 'วิธีใช้',
+    formats: 'รูปแบบ',
+    faq: 'คำถามที่พบบ่อย',
+    selectLanguage: 'ประเทศและภาษา',
+    searchCountry: 'ค้นหาประเทศหรือภาษา...',
+  },
+  hero: {
+    headline: 'ดาวน์โหลดวิดีโอและรูปภาพ Instagram คุณภาพ HD ต้นฉบับ',
+    subheadline:
+      'วางลิงก์สาธารณะของ Reel วิดีโอ รูปภาพ หรือแคโรเซล Instagram เพื่อบันทึกไฟล์ MP4 และ JPG ฟรี โดยไม่ต้องเข้าสู่ระบบและไม่มีลายน้ำ',
+    modeAll: 'ทั้งหมด',
+    modeVideo: 'วิดีโอและ Reels',
+    modePhoto: 'รูปภาพ',
+    modeCarousel: 'แคโรเซล',
+    inputPlaceholder: 'วางลิงก์โพสต์ Reel หรือรูปภาพ Instagram ที่นี่...',
+    pasteButton: 'วาง',
+    clearButton: 'ล้าง',
+    downloadButton: 'ดาวน์โหลด',
+    fetchingButton: 'กำลังดึงข้อมูล...',
+    supportedNote: 'รองรับโพสต์สาธารณะ Reels รูปภาพ และแคโรเซล · ฟรีตลอดไป',
+    clipboardError: 'การเข้าถึงคลิปบอร์ดถูกบล็อก โปรดใช้ Ctrl+V เพื่อวาง',
+  },
+  result: {
+    ...EN.result,
+    readyTitle: 'พร้อมดาวน์โหลด',
+    downloadVideo: 'ดาวน์โหลดวิดีโอ',
+    downloadPhoto: 'ดาวน์โหลดรูปภาพ',
+    downloadAll: 'ดาวน์โหลดทั้งหมด',
+    downloading: 'กำลังบันทึก...',
+    openOriginal: 'เปิดใน Instagram',
+    itemsFound: 'ไฟล์พร้อมแล้ว',
+    newSearch: 'ลิงก์ใหม่',
+  },
+  footer: {
+    disclaimer: 'ReelSnap เป็นเครื่องมือเว็บอิสระและไม่เกี่ยวข้องกับ Instagram หรือ Meta',
+    globalLanguages: 'ใช้งานได้ทั่วโลกในภาษา',
+    copyright: 'ReelSnap. ตัวดาวน์โหลดสื่อ Instagram ฟรี',
+  },
+};
+
+export const TRANSLATIONS: Record<LanguageCode, TranslationPack> = {
+  en: EN,
+  mr: MR,
+  hi: HI,
+  es: ES,
+  pt: PT,
+  fr: FR,
+  de: DE,
+  ar: AR,
+  ja: JA,
+  ko: KO,
+  id: ID,
+  tr: TR,
+  it: IT,
+  ru: RU,
+  bho: BHO,
+  cs: CS,
+  fa: FA,
+  nl: NL,
+  pl: PL,
+  ro: RO,
+  sk: SK,
+  sv: SV,
+  vi: VI,
+  zh: ZH,
+  ms: MS,
+  th: TH,
+};
+
+export function isSupportedLanguage(code: string | null | undefined): code is LanguageCode {
+  if (!code) return false;
+  return code in TRANSLATIONS;
+}
+
+export function detectInitialLanguage(): LanguageCode {
+  if (typeof window !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    const queryLang = params.get('lang')?.toLowerCase();
+    if (isSupportedLanguage(queryLang)) return queryLang;
+
+    try {
+      const saved = window.localStorage.getItem('reelsnap_lang');
+      if (isSupportedLanguage(saved)) return saved;
+    } catch {
+      // Ignore storage access errors in restricted iframes
+    }
+
+    const browserLangs = navigator.languages?.length ? navigator.languages : [navigator.language];
+    for (const raw of browserLangs) {
+      if (!raw) continue;
+      const base = raw.toLowerCase().split('-')[0];
+      if (isSupportedLanguage(base)) return base;
+    }
+  }
+  return 'en';
+}
