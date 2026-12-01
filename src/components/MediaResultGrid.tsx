@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Download, ExternalLink, Film, Image as ImageIcon, Loader2, RotateCcw } from 'lucide-react';
 import type { ExtractionResult, MediaItem } from '../types/media';

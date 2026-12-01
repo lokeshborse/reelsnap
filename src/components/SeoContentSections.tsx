@@ -1,6 +1,9 @@
+'use client';
+
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { LOCALES, type LanguageCode, type TranslationPack } from '../i18n/translations';
+import Image from 'next/image';
 import logo from '../img/logo.png';
 import { LEGAL_LABELS } from '../i18n/legal';
 
@@ -136,7 +139,7 @@ export function SeoContentSections({ lang, t, onChangeLang }: SeoContentSections
                 href="#downloader"
                 className="inline-block"
               >
-                <img src={logo} alt="ReelSnap" className="h-8 w-auto" />
+                <Image src={logo} alt="ReelSnap" className="h-8 w-auto" />
               </a>
               <p className="mt-2.5 text-xs sm:text-sm text-zinc-500 leading-relaxed">
                 {t.footer.disclaimer}

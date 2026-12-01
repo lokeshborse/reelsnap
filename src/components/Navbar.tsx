@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Globe, Search } from 'lucide-react';
+import Image from 'next/image';
 import logo from '../img/logo.png';
 import { LOCALES, type LanguageCode, type TranslationPack } from '../i18n/translations';
 
@@ -65,7 +68,7 @@ export function Navbar({ lang, t, onChangeLang }: NavbarProps) {
           href="#downloader"
           className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E11D48] rounded"
         >
-          <img src={logo} alt="ReelSnap" className="h-9 w-auto" />
+          <Image src={logo} alt="ReelSnap" className="h-9 w-auto" priority />
         </a>
 
         {/* Zone 2: 4 single-line navigation links */}

@@ -1,4 +1,4 @@
-import type { ExtractionResult, MediaItem, ExtractErrorCode } from '../src/types/media.ts';
+import type { ExtractionResult, MediaItem, ExtractErrorCode } from '@/types/media';
 
 const INSTAGRAM_ALLOWED_HOSTS = new Set([
   'instagram.com',

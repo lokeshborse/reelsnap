@@ -1,20 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# ReelSnap (Next.js)
 
-# Run and deploy your AI Studio app
+Free Instagram video / Reel / photo / carousel downloader.
+Frontend **and** backend live in one Next.js (App Router) project.
 
-This contains everything you need to run your app locally.
+## Run
 
-View your app in AI Studio: https://ai.studio/apps/40761cb6-340e-49f3-a1e3-2116900f3cbd
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production
+```
 
-## Run Locally
+Optional: copy `.env.example` to `.env.local` and set `APP_URL` for production.
 
-**Prerequisites:**  Node.js
+## Structure
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```
+src/
+  app/
+    layout.tsx            root layout, fonts, JSON-LD
+    page.tsx              home page + per-language SEO metadata (?lang=xx)
+    globals.css           Tailwind v4
+    icon.png, apple-icon.png
+    api/
+      extract/route.ts        POST /api/extract      (backend)
+      media/proxy/route.ts    GET  /api/media/proxy  (backend, CDN stream proxy)
+      health/route.ts         GET  /api/health
+    robots.txt/route.ts   dynamic robots.txt
+    sitemap.xml/route.ts  dynamic multilingual sitemap
+  components/             React UI (client components)
+  server/                 server-only code (Instagram extractor, rate limit, helpers)
+  i18n/  hooks/  types/  img/
+```

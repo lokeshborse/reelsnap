@@ -1,3 +1,5 @@
+'use client';
+
 import { type FormEvent, useRef, useState } from 'react';
 import { AlertCircle, ArrowDownToLine, ClipboardPaste, Loader2, X } from 'lucide-react';
 import type { ExtractErrorCode, ExtractErrorResponse, ExtractionResult } from '../types/media';

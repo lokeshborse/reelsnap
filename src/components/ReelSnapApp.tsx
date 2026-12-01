@@ -1,15 +1,17 @@
+'use client';
+
 import { useCallback, useEffect, useState } from 'react';
 import {
   detectInitialLanguage,
   TRANSLATIONS,
   type LanguageCode,
-} from './i18n/translations';
-import { useSeo } from './hooks/useSeo';
-import { Navbar } from './components/Navbar';
-import { DownloaderWorkspace } from './components/DownloaderWorkspace';
-import { SeoContentSections } from './components/SeoContentSections';
-import { LegalPage } from './components/LegalPage';
-import type { LegalPageId } from './i18n/legal';
+} from '@/i18n/translations';
+import { useSeo } from '@/hooks/useSeo';
+import { Navbar } from './Navbar';
+import { DownloaderWorkspace } from './DownloaderWorkspace';
+import { SeoContentSections } from './SeoContentSections';
+import { LegalPage } from './LegalPage';
+import type { LegalPageId } from '@/i18n/legal';
 
 function readLegalPage(): LegalPageId | null {
   const hash = window.location.hash;
@@ -19,14 +21,27 @@ function readLegalPage(): LegalPageId | null {
   return null;
 }
 
-export default function App() {
-  const [lang, setLang] = useState<LanguageCode>(() => detectInitialLanguage());
-  const [legalPage, setLegalPage] = useState<LegalPageId | null>(() => readLegalPage());
+type ReelSnapAppProps = {
+  /** Language resolved on the server from ?lang=, so the first HTML is already localized. */
+  initialLang: LanguageCode;
+};
+
+export function ReelSnapApp({ initialLang }: ReelSnapAppProps) {
+  const [lang, setLang] = useState<LanguageCode>(initialLang);
+  const [legalPage, setLegalPage] = useState<LegalPageId | null>(null);
   const t = TRANSLATIONS[lang];
 
   useSeo(lang, t);
 
+  // After hydration: pick up saved / browser language when the URL has no ?lang=.
   useEffect(() => {
+    const detected = detectInitialLanguage();
+    setLang((current) => (detected !== current ? detected : current));
+  }, []);
+
+  useEffect(() => {
+    setLegalPage(readLegalPage());
+
     const onHashChange = () => {
       const next = readLegalPage();
       setLegalPage(next);
@@ -59,7 +74,7 @@ export default function App() {
       } else {
         url.searchParams.set('lang', nextLang);
       }
-      window.history.replaceState({}, '', url.toString());
+      window.history.replaceState(window.history.state, '', url.toString());
     } catch {
       // Ignore history API restrictions
     }
